@@ -1,3 +1,11 @@
+-- Per-client codelens override (by client.name). Unlisted clients default to on;
+-- set a client to false to disable codelens for it.
+local codelens_servers = {
+  gopls = true,
+  ["rust-analyzer"] = true,
+  just = false,
+}
+
 -- Use LspAttach autocommand to only map the following keys
 -- after the language server attaches to the current buffer
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -62,7 +70,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     -- code lens
     if client and client:supports_method("textDocument/codeLens") then
-      -- vim.lsp.codelens.enable(true, { bufnr = ev.buf })
+      if codelens_servers[client.name] ~= false then
+        vim.lsp.codelens.enable(true, {
+          bufnr = ev.buf,
+          client_id = client.id,
+        })
+      end
 
       opts.desc = "Code lens"
       vim.keymap.set("n", "<leader>cl", vim.lsp.codelens.run, opts)

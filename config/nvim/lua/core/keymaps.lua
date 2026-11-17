@@ -100,11 +100,6 @@ vim.keymap.set(
   { desc = "Line Diagnostics" }
 )
 
--- codelens
-vim.keymap.set("n", "<leader>cL", function()
-  vim.lsp.codelens.enable(not vim.lsp.codelens.is_enabled())
-end, { desc = "Toggle code lens" })
-
 -- Trust project-local .lazy.lua and restart nvim
 vim.keymap.set("n", "<leader>tr", function()
   local path = vim.fn.getcwd() .. "/.lazy.lua"
