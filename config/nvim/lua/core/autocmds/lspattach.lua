@@ -5,6 +5,7 @@ local codelens_servers = {
   ["rust-analyzer"] = true,
   just = false,
   tsc = false,
+  ["lua_ls"] = false,
 }
 
 -- Use LspAttach autocommand to only map the following keys

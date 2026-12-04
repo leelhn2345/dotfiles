@@ -50,7 +50,7 @@ return {
     },
     {
       "<leader>oq",
-      "<CMD>edit" .. vaults .. "/notes/todo list.md<CR>",
+      "<CMD>edit " .. vaults .. "/notes/todo\\ list.md<CR>",
       desc = "Obsidian todolist",
     },
   },
@@ -107,5 +107,46 @@ return {
         sort = { "aliases", "tags" },
       },
     }
+  end,
+  config = function(_, opts)
+    require("obsidian").setup(opts)
+
+    -- Move obsidian.nvim's key hints out of the fzf prompt and into a
+    -- single-line --header, leaving the prompt as just the title.
+    -- Scoped to obsidian's fzf picker: fzf-lua's fzf_exec is hooked only for
+    -- obsidian's own select() call, so other pickers are untouched.
+    -- Must run before the first picker use: obsidian copies picker.fzf.select
+    -- into obsidian.picker lazily on first call.
+
+    -- prompt looks like "Title | <CR> confirm | <C-x> new ... ❯ "
+    ---@param o table fzf_exec opts, modified in place
+    local function to_header(o)
+      local i = type(o.prompt) == "string"
+        and o.prompt:find(" | <CR> confirm", 1, true)
+      if not i then
+        return
+      end
+      local hints = (o.prompt:sub(i + 3):gsub("%s*❯%s*$", ""))
+      o.prompt = o.prompt:sub(1, i - 1) .. " ❯ "
+      o.fzf_opts = o.fzf_opts or {}
+      o.fzf_opts["--header"] = (hints:gsub(" | ", "   "))
+    end
+
+    local obs_fzf = require("obsidian.picker.fzf")
+    local orig_select = obs_fzf.select
+    obs_fzf.select = function(...)
+      local fzf = require("fzf-lua")
+      local orig_exec = fzf.fzf_exec
+      -- one-shot hook: restores itself on first call, so even if select()
+      -- errors before reaching it, the next fzf_exec call un-hooks it
+      fzf.fzf_exec = function(contents, o)
+        fzf.fzf_exec = orig_exec
+        if o then
+          to_header(o)
+        end
+        return orig_exec(contents, o)
+      end
+      orig_select(...)
+    end
   end,
 }
