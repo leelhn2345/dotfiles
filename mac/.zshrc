@@ -91,8 +91,12 @@ bindkey '^X^E' edit-command-line
 # -------------------------------------------
 
 # automatically starts ssh-agent
-if [ -z "$SSH_AUTH_SOCK" ]; then
-  eval "$(ssh-agent -s)" >/dev/null 2>&1
+# use one shared ssh-agent for all terminals
+export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
+ssh-add -l >/dev/null 2>&1
+if [ $? -eq 2 ]; then # 2 = no agent reachable
+  rm -f "$SSH_AUTH_SOCK"
+  ssh-agent -a "$SSH_AUTH_SOCK" >/dev/null 2>&1
 fi
 
 # aliases
