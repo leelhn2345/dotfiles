@@ -69,6 +69,7 @@
               "skim"
               "macshot"
               "parsec"
+              "calibre"
             ];
             enable = true;
             onActivation = {
