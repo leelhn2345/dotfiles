@@ -104,11 +104,6 @@ alias v='nvim'
 alias vc='cd ~/.config/nvim && nvim'
 alias ps='procs'
 
-# alias update='brew update && brew upgrade'
-alias update='nix flake update --flake $NIX_DARWIN_FLAKE'
-alias nixs='sudo darwin-rebuild switch --flake $NIX_DARWIN_FLAKE'
-alias nixd='nix-collect-garbage -d'
-
 alias cdd='cd ~/dotfiles'
 alias vd='cd ~/dotfiles && nvim'
 
@@ -156,6 +151,12 @@ alias cu='cargo install-update -a'
 alias cdo='cargo doc --no-deps --open'
 
 alias explorer='explorer.exe `wslpath -w "$PWD"`'
+
+# alias update='brew update && brew upgrade'
+alias update='nix flake update --flake $NIX_DARWIN_FLAKE'
+alias nixs='sudo darwin-rebuild switch --flake $NIX_DARWIN_FLAKE'
+alias nixd='nix-collect-garbage -d'
+
 alias k='kubectl'
 alias port='netstat -tuln'
 alias dps='docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Image}}\t{{.RunningFor}}\t{{.Status}}"'
@@ -192,8 +193,8 @@ bindkey -M emacs '^P' history-substring-search-up
 bindkey -M emacs '^N' history-substring-search-down
 
 # shell integrations
-source <(fzf --zsh)
 eval "$(zoxide init zsh --cmd cd)"
+source <(fzf --zsh)
 eval "$(direnv hook zsh)"
 eval "$(mise activate zsh)"
 

@@ -148,13 +148,14 @@ alias cu='cargo install-update -a'
 # alias cdo='cargo makedocs --open'
 alias cdo='cargo doc --no-deps --open'
 
+alias open='explorer.exe `wslpath -w "$PWD"`'
+
 alias update='sudo nala update && sudo nala upgrade -y'
 alias add='sudo nala install'
 alias remove='sudo nala remove'
 alias autoremove='sudo nala autoremove -y'
 alias autopurge='sudo nala autopurge -y' # autopurge is better than autoremove
 
-alias open='explorer.exe `wslpath -w "$PWD"`'
 alias k='kubectl'
 alias port='netstat -tuln'
 alias dps='docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Image}}\t{{.RunningFor}}\t{{.Status}}"'
@@ -188,6 +189,7 @@ bindkey "$terminfo[kcud1]" history-substring-search-down
 bindkey -M emacs '^P' history-substring-search-up
 bindkey -M emacs '^N' history-substring-search-down
 
+# shell integrations
 eval "$(zoxide init zsh --cmd cd)"
 
 # # bun completions
