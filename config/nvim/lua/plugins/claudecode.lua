@@ -11,7 +11,7 @@ return {
       provider = "snacks",
       snacks_win_opts = {
         keys = {
-          claude_normal = {
+          term_normal = {
             "<c-q>",
             function()
               vim.cmd.stopinsert()
@@ -19,6 +19,7 @@ return {
             mode = "t",
             desc = "Enter normal mode",
           },
+          q = false, -- disable `q` to hide
           claude_left = {
             "<c-h>",
             function()
