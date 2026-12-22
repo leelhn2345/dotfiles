@@ -100,6 +100,50 @@ vim.keymap.set(
   { desc = "Line Diagnostics" }
 )
 
+-- Multicursor (native, see `:h multicursor`)
+-- <C-l> clears cursors by default, but smart-splits.nvim uses that key
+vim.keymap.set("n", "<Esc>", function()
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end, { desc = "Clear multicursors" })
+
+vim.keymap.set(
+  "n",
+  "<leader>A",
+  "zq*",
+  { desc = "Multicursor match all current word" }
+)
+-- remap is needed for the default visual `*` mapping
+vim.keymap.set(
+  "x",
+  "<leader>A",
+  "*Nzqn",
+  { remap = true, desc = "Multicursor match all selection" }
+)
+-- Visual `Q` places a cursor on each selected line, then `gI` inserts at
+-- column 0 and `A` appends at the end of the line
+-- In blockwise mode, use `zqj` then `i` to insert at the block's left column
+vim.keymap.set(
+  "x",
+  "I",
+  "QgI",
+  { desc = "Insert cursor for each line of visual selection" }
+)
+vim.keymap.set(
+  "x",
+  "A",
+  "QA",
+  { desc = "Append cursor for each line of visual selection" }
+)
+-- `g<C-a>` by default, but <C-a> is the tmux prefix
+-- Takes a count as the first number, e.g. `5<leader>.` inserts 5, 6, 7, ...
+vim.keymap.set(
+  "n",
+  "<leader>in",
+  "g<C-a>",
+  { desc = "Multicursor insert ascending numbers" }
+)
+
 -- Trust project-local .lazy.lua and restart nvim
 vim.keymap.set("n", "<leader>tr", function()
   local path = vim.fn.getcwd() .. "/.lazy.lua"
