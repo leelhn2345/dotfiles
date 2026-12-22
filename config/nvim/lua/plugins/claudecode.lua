@@ -9,6 +9,7 @@ return {
     },
     terminal = {
       provider = "snacks",
+      auto_insert = false, -- stay in normal mode when entering the Claude window
       snacks_win_opts = {
         keys = {
           term_normal = {
