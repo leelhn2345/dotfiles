@@ -15,7 +15,7 @@ return {
       desc = "Select Terminal",
     },
     {
-      "<esc>",
+      "<c-q>",
       "<C-\\><C-n>",
       mode = "t",
       ft = { "toggleterm" },
