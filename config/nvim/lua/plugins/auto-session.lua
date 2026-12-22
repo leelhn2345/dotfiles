@@ -38,6 +38,7 @@ return {
       "text.kulala_ui",
       "snacks_terminal",
       "claudecode",
+      "sidekick_terminal",
       "leetcode.nvim",
       "codediff-history",
     },

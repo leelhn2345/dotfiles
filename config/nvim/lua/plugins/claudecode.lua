@@ -7,6 +7,29 @@ return {
     diff_opts = {
       vertical_split = false,
     },
+    terminal = {
+      provider = "snacks",
+      snacks_win_opts = {
+        keys = {
+          claude_normal = {
+            "<c-q>",
+            function()
+              vim.cmd.stopinsert()
+            end,
+            mode = "t",
+            desc = "Enter normal mode",
+          },
+          claude_left = {
+            "<c-h>",
+            function()
+              require("smart-splits").move_cursor_left()
+            end,
+            mode = "t",
+            desc = "Go left pane",
+          },
+        },
+      },
+    },
   },
   keys = {
     { "<leader>a", "", desc = "+ai", mode = { "n", "v" } },
