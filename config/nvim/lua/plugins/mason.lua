@@ -60,10 +60,10 @@ return {
         "emmet-language-server",
         "css-lsp",
         "html-lsp",
-        {
-          "omnisharp", -- :MasonInstall --target=darwin_arm64 omnisharp
-          dependencies = { "csharpier" },
-        },
+        -- {
+        --   "omnisharp", -- :MasonInstall --target=darwin_arm64 omnisharp
+        --   dependencies = { "csharpier" },
+        -- },
         "tombi",
         "gopls",
         "tinymist",
