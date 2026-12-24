@@ -4,6 +4,11 @@ return {
     "folke/snacks.nvim", -- Optional for enhanced terminal
   },
   opts = {
+    env = {
+      -- Disable fullscreen (alternate screen) rendering so Claude's output
+      -- goes to the terminal buffer's scrollback, browsable in normal mode
+      CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN = "1",
+    },
     diff_opts = {
       vertical_split = false,
     },
